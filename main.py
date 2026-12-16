@@ -1,18 +1,14 @@
 import os
-from pathlib import Path
 
-CLAUSES = [
-    "That 'temporary' if-flag was meant for one Friday deploy;",
-    "it now routes the entire payroll run,",
-    "so deleting it would make payday a surprise for 400 people.",
-]
+ENTRY = "Delete sleep(0.4) and checkout dies: that pause is the only reason the fraud API forgot it rate-limited us since 2023."
 
-def main():
-    out = Path(os.environ.get("MAKEFUN_OUTPUT_DIR", "/output"))
-    out.mkdir(parents=True, exist_ok=True)
-    line = " ".join(CLAUSES)
-    assert len(line) <= 200
-    (out / "entry.txt").write_text(line + "\n", encoding="utf-8")
+
+def main() -> None:
+    out_dir = os.environ.get("MAKEFUN_OUTPUT_DIR", ".")
+    os.makedirs(out_dir, exist_ok=True)
+    with open(os.path.join(out_dir, "entry.txt"), "w", encoding="utf-8") as f:
+        f.write(ENTRY + "\n")
+
 
 if __name__ == "__main__":
     main()
